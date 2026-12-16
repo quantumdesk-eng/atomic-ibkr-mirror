@@ -1,6 +1,8 @@
 # atomic-ibkr-mirror
 
-**Zero-dependency Windows NTFS atomic JSON state mirroring (`os.replace` + jitter backoff) and Interactive Brokers (`ib_async` / TWS API) `1100 / 1101 / 1102` connection & freshness state machine for Python 3.11-3.13+.**
+🌐 **Language / Sprache:** **English** | **[Deutsch (README_DE.md)](README_DE.md)**
+
+**Zero-dependency Windows NTFS atomic JSON state mirroring (`os.replace` + jitter backoff) and Interactive Brokers (`ib_async` / TWS API) `1100 / 1101 / 1102` connection & freshness state machine for Python 3.11–3.13+.**
 
 ---
 
@@ -27,7 +29,7 @@ During nightly IBKR server maintenance (~23:45 CET / 17:45 ET), the WAN link bet
 ## Key Properties
 
 * **100% Python Standard Library:** Zero external dependencies (`json`, `os`, `pathlib`, `random`, `tempfile`, `time`, `datetime`). Copy the single file `atomic_ibkr_mirror.py` into any project.
-* **Sub-Millisecond NTFS Metadata Swap:** Same-directory `os.replace()` executes in ~0.15-0.4 ms on modern NVMe SSDs without Redis, Docker, or WSL2 overhead.
+* **Sub-Millisecond NTFS Metadata Swap:** Same-directory `os.replace()` executes in ~0.15–0.4 ms on modern NVMe SSDs without Redis, Docker, or WSL2 overhead.
 * **Built-In Self-Test:** Run `python atomic_ibkr_mirror.py` directly from the terminal to verify atomic write/read, staleness detection, and the `1100 -> 1101 -> resubscribe` state machine.
 
 ---
@@ -73,6 +75,7 @@ if not is_fresh:
     print(f"[CIRCUIT BREAKER] HALTED_STALE_TELEMETRY ({reason}, age={age_ms} ms)")
 else:
     print(f"[ARMED_READY] Fresh snapshot ({age_ms} ms old)")
+```
 
 ---
 
@@ -88,7 +91,7 @@ If you are building an unattended 24/7 execution system on Windows 11 (laptop or
 * **24/7 Kernel-Mutex Watchdog Supervisor:** Pure-Python `ctypes` Windows Named Mutex supervision, silent-freeze detection, `.maintenance_stop` deployment contract, and 4 automated Chaos Engineering Drills.
 
 **Download the Free 17-Page Architecture Sample (EN) / 19-Page Sample (DE) or the Full Developer Edition:**
-**[https://payhip.com/quantumdesk](https://payhip.com/quantumdesk)**
+👉 **[https://payhip.com/quantumdesk](https://payhip.com/quantumdesk)**
 
 ---
 
