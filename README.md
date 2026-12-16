@@ -45,7 +45,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from atomic_ibkr_mirror import IbkrConnectionStateTracker, atomic_write_json
 
-MIRROR_PATH = Path(r"C:\QuantumDeskuntime\state_mirror.json")
+MIRROR_PATH = Path("C:/QuantumDesk/runtime/state_mirror.json")
 tracker = IbkrConnectionStateTracker()
 
 # Hook into ib_async errorEvent:
@@ -64,7 +64,7 @@ atomic_write_json(MIRROR_PATH, snapshot)
 from pathlib import Path
 from atomic_ibkr_mirror import atomic_read_json, evaluate_mirror_freshness
 
-MIRROR_PATH = Path(r"C:\QuantumDeskuntime\state_mirror.json")
+MIRROR_PATH = Path("C:/QuantumDesk/runtime/state_mirror.json")
 
 payload = atomic_read_json(MIRROR_PATH)
 is_fresh, age_ms, reason = evaluate_mirror_freshness(payload, max_age_ms=5000)
@@ -73,7 +73,6 @@ if not is_fresh:
     print(f"[CIRCUIT BREAKER] HALTED_STALE_TELEMETRY ({reason}, age={age_ms} ms)")
 else:
     print(f"[ARMED_READY] Fresh snapshot ({age_ms} ms old)")
-```
 
 ---
 
